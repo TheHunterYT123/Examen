@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen Final 5° Grado — SEP</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+  :root {
+    --ink: #1a1410;
+    --paper: #faf7f2;
+    --cream: #f0ead8;
+    --red: #b5271a;
+    --gold: #c4922a;
+    --blue: #1a3a6b;
+    --green: #1a5c2e;
+    --border: #c8bfa8;
+    --shadow: rgba(26,20,16,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  .cover {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 18px,
+      rgba(255,255,255,.03) 18px, rgba(255,255,255,.03) 36px
+    );
+  }
+  .cover .eagle {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.3));
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.4);
+    margin-bottom: 6px;
+  }
+  .cover p {
+    font-size: 13px;
+    opacity: .85;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .cover .sep-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 20px auto 0;
+    width: fit-content;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  .cover .sep-bar span {
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .sep-bar .g { background: #006847; }
+  .sep-bar .w { background: #ffffff; color: #1a1410; }
+  .sep-bar .r { background: #ce1126; }
+
+  /* ── STUDENT INFO ── */
+  .student-info {
+    background: white;
+    border-bottom: 3px solid var(--gold);
+    padding: 20px 32px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 4px 0;
+    outline: none;
+    color: var(--ink);
+  }
+  .field input:focus { border-bottom-color: var(--blue); }
+
+  /* ── INSTRUCTIONS ── */
+  .instructions {
+    background: #fff9f0;
+    border-left: 4px solid var(--gold);
+    margin: 24px 32px;
+    padding: 16px 20px;
+    font-size: 13px;
+    border-radius: 0 6px 6px 0;
+  }
+  .instructions strong { color: var(--red); }
+
+  /* ── PROGRESS ── */
+  #progress-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 12px var(--shadow);
+    /* GPU layer — eliminates scroll repaint flicker */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  #progress-bar-wrap span { font-size: 12px; color: var(--blue); font-weight: 600; white-space: nowrap; }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--cream);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    border-radius: 99px;
+    transition: width .4s ease;
+  }
+
+  /* ── MAIN WRAPPER ── */
+  main { max-width: 900px; margin: 0 auto; padding: 0 32px 60px; }
+
+  /* ── SUBJECT SECTION ── */
+  .subject {
+    margin-top: 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 16px var(--shadow);
+    contain: layout style;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+  .subject-header {
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .subject-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .subject-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .subject-header .pts {
+    margin-left: auto;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: .6;
+    font-weight: 600;
+  }
+
+  /* Materia colors */
+  .esp .subject-header { background: #fdf0f0; }
+  .esp .subject-icon  { background: #b5271a22; color: var(--red); }
+  .esp .subject-header h2 { color: var(--red); }
+
+  .mat .subject-header { background: #f0f4fd; }
+  .mat .subject-icon  { background: #1a3a6b22; color: var(--blue); }
+  .mat .subject-header h2 { color: var(--blue); }
+
+  .cien .subject-header { background: #f0fdf4; }
+  .cien .subject-icon  { background: #1a5c2e22; color: var(--green); }
+  .cien .subject-header h2 { color: var(--green); }
+
+  .hist .subject-header { background: #fffbf0; }
+  .hist .subject-icon  { background: #c4922a22; color: var(--gold); }
+  .hist .subject-header h2 { color: #8a6010; }
+
+  .geo .subject-header { background: #f0f8fd; }
+  .geo .subject-icon  { background: #0a6b7a22; color: #0a6b7a; }
+  .geo .subject-header h2 { color: #0a6b7a; }
+
+  .cive .subject-header { background: #f5f0fd; }
+  .cive .subject-icon  { background: #5a1a8b22; color: #5a1a8b; }
+  .cive .subject-header h2 { color: #5a1a8b; }
+
+  /* ── QUESTIONS ── */
+  .questions { padding: 8px 0; }
+
+  .question {
+    padding: 18px 24px 18px 20px;
+    border-bottom: 1px dashed var(--border);
+    border-left: 4px solid transparent;
+    /* NO background transition — was causing white flash on scroll */
+  }
+  .question:last-child { border-bottom: none; }
+  .question:hover { background: #f7f5f1; }
+  .question.answered { background: #f4fdf6; border-left-color: #8ecfa0; }
+
+  /* ── POST-GRADING RESULT STATES ── */
+  .question.correct-ans {
+    background: #f0fdf4 !important;
+    border-left: 4px solid #16a34a !important;
+  }
+  .question.wrong-ans {
+    background: #fff5f5 !important;
+    border-left: 4px solid #dc2626 !important;
+  }
+
+  /* Result badge injected after grading */
+  .q-result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .q-result-badge.badge-ok  { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .q-result-badge.badge-err { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+  .q-number {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #999;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .q-text {
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .q-text .formula {
+    font-family: 'Courier New', monospace;
+    background: var(--cream);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .options { display: flex; flex-direction: column; gap: 7px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    transition: all .18s;
+    font-size: 14px;
+    user-select: none;
+  }
+  .option:hover { border-color: var(--border); background: var(--cream); }
+  .option input[type=radio] { display: none; }
+  .option .dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .18s;
+    background: white;
+    font-size: 11px;
+    font-weight: 700;
+    color: transparent;
+  }
+  .option.selected { border-color: var(--blue); background: #f0f4fd; }
+  .option.selected .dot { background: var(--blue); border-color: var(--blue); color: white; content: '✓'; }
+
+  /* Results coloring */
+  .option.correct-opt { border-color: var(--green) !important; background: #f0fdf4 !important; }
+  .option.correct-opt .dot { background: var(--green) !important; border-color: var(--green) !important; color: white !important; }
+  .option.wrong-opt { border-color: var(--red) !important; background: #fff0f0 !important; }
+  .option.wrong-opt .dot { background: var(--red) !important; border-color: var(--red) !important; color: white !important; }
+
+  /* ── SUBMIT ── */
+  .submit-wrap {
+    text-align: center;
+    padding: 40px 0 20px;
+  }
+  #submit-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 16px 56px;
+    font-size: 16px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(26,58,107,.35);
+  }
+  #submit-btn:hover { background: #0f2548; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,58,107,.45); }
+  #submit-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* ── RESULTS ── */
+  #results {
+    display: none;
+    margin: 0 auto 60px;
+    max-width: 900px;
+    padding: 0 32px;
+  }
+  .score-card {
+    background: white;
+    border-radius: 14px;
+    padding: 40px 48px;
+    text-align: center;
+    box-shadow: 0 8px 40px var(--shadow);
+    border: 2px solid var(--border);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--gold), var(--red));
+  }
+  .big-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 1;
+    margin: 12px 0;
+  }
+  .score-label { font-size: 12px; text-transform: uppercase; letter-spacing: 3px; opacity: .6; }
+  .score-msg { font-size: 22px; font-family: 'Playfair Display', serif; margin: 10px 0 4px; }
+  .score-sub { font-size: 14px; opacity: .7; margin-bottom: 20px; }
+
+  .by-subject {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .subj-score {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .subj-score .ss-name { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .subj-score .ss-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; }
+  .subj-score .ss-total { font-size: 12px; opacity: .5; }
+  .mini-bar { height: 4px; background: var(--cream); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+  .mini-fill { height: 100%; border-radius: 99px; }
+
+  .pass { color: var(--green); }
+  .fail { color: var(--red); }
+  .mid  { color: var(--gold); }
+
+  @media(max-width: 600px) {
+    .student-info { grid-template-columns: 1fr; }
+    main { padding: 0 16px 60px; }
+    .question { padding: 14px 16px; }
+    .subject-header { padding: 12px 16px; }
+    .score-card { padding: 28px 20px; }
+    .big-score { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="eagle">🦅</span>
+  <h1>Examen de Diagnóstico Final<br>5.° Grado de Primaria</h1>
+  <p>Secretaría de Educación Pública &nbsp;·&nbsp; Ciclo Escolar 2025–2026</p>
+  <div class="sep-bar">
+    <span class="g">SEP</span>
+    <span class="w">México</span>
+    <span class="r">Educación</span>
+  </div>
+</div>
+
+<!-- STUDENT INFO -->
+<div class="student-info">
+  <div class="field"><label>Nombre completo del alumno(a)</label><input type="text" placeholder="__________________________________________"></div>
+  <div class="field"><label>Fecha</label><input type="text" placeholder="____/____/________"></div>
+  <div class="field"><label>Turno &amp; Escuela</label><input type="text" placeholder="______________________________"></div>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <strong>Instrucciones:</strong> Lee cada pregunta con atención. Selecciona <strong>una sola respuesta</strong> por pregunta. Este examen cubre todas las materias de 5.° grado. Al terminar, presiona <em>"Calificar Examen"</em> para ver tu resultado. 
+  <br>Total: <strong>85 preguntas</strong> &nbsp;|&nbsp; Cada respuesta correcta vale 1 punto.
+</div>
+
+<!-- PROGRESS -->
+<div id="progress-bar-wrap">
+  <span id="prog-text">0 / 80 respondidas</span>
+  <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+  <span id="prog-pct">0%</span>
+</div>
+
+<main id="exam-main">
+
+<!-- ═══════════════════════════════════════════════════
+     MATERIA 1: ESPAÑOL
+══════════════════════════════════════════════════════ -->
+<section class="subject esp">
+  <div class="subject-header">
+    <div class="subject-icon">📖</div>
+    <h2>Español</h2>
+    <span class="pts">15 preguntas</span>
+  </div>
+  <div class="questions" id="esp-questions"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MATERIA 2: MATEMÁTICAS
+══════════════════════════════════════════════════════ -->
+<section class="subject mat">
+  <div class="subject-header">
+    <div class="subject-icon">🔢</div>
+    <h2>Matemáticas</h2>
+    <span class="pts">20 preguntas</span>
+  </div>
+  <div class="questions" id="mat-questions"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MATERIA 3: CIENCIAS NATURALES
+══════════════════════════════════════════════════════ -->
+<section class="subject cien">
+  <div class="subject-header">
+    <div class="subject-icon">🔬</div>
+    <h2>Ciencias Naturales</h2>
+    <span class="pts">15 preguntas</span>
+  </div>
+  <div class="questions" id="cien-questions"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MATERIA 4: HISTORIA
+══════════════════════════════════════════════════════ -->
+<section class="subject hist">
+  <div class="subject-header">
+    <div class="subject-icon">🏛️</div>
+    <h2>Historia</h2>
+    <span class="pts">14 preguntas</span>
+  </div>
+  <div class="questions" id="hist-questions"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MATERIA 5: GEOGRAFÍA
+══════════════════════════════════════════════════════ -->
+<section class="subject geo">
+  <div class="subject-header">
+    <div class="subject-icon">🌍</div>
+    <h2>Geografía</h2>
+    <span class="pts">12 preguntas</span>
+  </div>
+  <div class="questions" id="geo-questions"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MATERIA 6: FORMACIÓN CÍVICA Y ÉTICA
+══════════════════════════════════════════════════════ -->
+<section class="subject cive">
+  <div class="subject-header">
+    <div class="subject-icon">⚖️</div>
+    <h2>Formación Cívica y Ética</h2>
+    <span class="pts">9 preguntas</span>
+  </div>
+  <div class="questions" id="cive-questions"></div>
+</section>
+
+<div class="submit-wrap">
+  <button id="submit-btn" onclick="gradeExam()">Calificar Examen 📋</button>
+</div>
+
+</main>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="score-card">
+    <div class="score-label">Calificación Final</div>
+    <div class="big-score" id="big-score">—</div>
+    <div class="score-label">de 80 puntos &nbsp;(<span id="pct-score">—</span>%)</div>
+    <div class="score-msg" id="score-msg">—</div>
+    <div class="score-sub" id="score-sub">—</div>
+    <div class="by-subject" id="by-subject"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  BANCO DE PREGUNTAS
+// ─────────────────────────────────────────────
+const SUBJECTS = [
+  {
+    id: 'esp',
+    name: 'Español',
+    color: '#b5271a',
+    questions: [
+      {
+        text: '¿Cuál de las siguientes oraciones está escrita correctamente de acuerdo con las reglas de acentuación del español?',
+        options: ['El exámen fue muy difícil para mí.','El examen fue muy difícil para mí.','El examen fue muy dificil para mi.','El exámen fue muy difícil para mi.'],
+        answer: 1
+      },
+      {
+        text: 'En la oración "Los niños <em>corrieron</em> alegremente hacia el parque", ¿qué función gramatical cumple la palabra subrayada?',
+        options: ['Sustantivo','Adjetivo','Verbo en pretérito indefinido','Adverbio de modo'],
+        answer: 2
+      },
+      {
+        text: 'Lee el siguiente fragmento: <em>"Sus ojos eran dos luceros que iluminaban la oscura noche."</em> ¿Qué figura retórica se usa?',
+        options: ['Hipérbole','Personificación','Metáfora','Aliteración'],
+        answer: 2
+      },
+      {
+        text: '¿En cuál de estas oraciones se usa correctamente el "porque", "por qué" o "porqué"?',
+        options: ['No sé el porqué de su enojo.','No sé el porque de su enojo.','No sé el por que de su enojo.','No sé el por qué de su enojo, de su enojo.'],
+        answer: 0
+      },
+      {
+        text: 'Un texto <strong>argumentativo</strong> tiene como principal propósito:',
+        options: ['Narrar una serie de eventos en orden cronológico','Describir con detalle las características de un objeto','Convencer al lector de adoptar un punto de vista mediante razones','Informar objetivamente sobre un tema científico'],
+        answer: 2
+      },
+      {
+        text: '¿Cuál de las siguientes palabras es un <strong>homónimo</strong> de "vino"?',
+        options: ['"bino" (del verbo binar)','No existen homónimos para "vino"','"vino" (bebida) y "vino" (del verbo venir) son homónimos','Solo son parónimos'],
+        answer: 2
+      },
+      {
+        text: 'Identifica el <strong>sujeto</strong> de la siguiente oración: <em>"Mañana los alumnos de quinto grado presentarán el proyecto de ciencias."</em>',
+        options: ['Mañana','Los alumnos de quinto grado','Presentarán el proyecto de ciencias','El proyecto de ciencias'],
+        answer: 1
+      },
+      {
+        text: 'La siguiente oración tiene un <strong>error ortográfico</strong>: <em>"El niño havía olvidado su tarea en casa."</em> ¿Cuál es la forma correcta?',
+        options: ['abía','había','abia','havía es correcto'],
+        answer: 1
+      },
+      {
+        text: '¿Qué es un <strong>prefijo</strong>? Identifica la oración que lo ejemplifica correctamente.',
+        options: ['"feliz" tiene el prefijo "fe-"','"deshacer" tiene el prefijo "des-"','"caminar" tiene el prefijo "cam-"','"cantar" tiene el prefijo "can-"'],
+        answer: 1
+      },
+      {
+        text: 'En el siguiente texto: <em>"Primero, lavar las manos. Después, mezclar los ingredientes. Finalmente, hornear 30 minutos."</em> Los conectores <em>primero, después, finalmente</em> indican:',
+        options: ['Causa y efecto','Contraste entre ideas','Secuencia u orden temporal','Condición necesaria'],
+        answer: 2
+      },
+      {
+        text: '¿Cuál es el <strong>antónimo</strong> de la palabra <em>efímero</em>?',
+        options: ['Rápido','Eterno','Pequeño','Frágil'],
+        answer: 1
+      },
+      {
+        text: 'Una <strong>crónica</strong> se diferencia de una <strong>noticia</strong> principalmente porque:',
+        options: ['La crónica narra sucesos imaginarios','La crónica incluye la perspectiva y el estilo del autor y puede narrar eventos con más detalle','La noticia tiene más datos estadísticos','Ambos textos son idénticos en su estructura'],
+        answer: 1
+      },
+      {
+        text: 'Lee: <em>"Aunque llovía a cántaros, los jugadores no suspendieron el partido."</em> La conjunción <em>aunque</em> indica una relación de:',
+        options: ['Causa','Consecuencia','Concesión (contraste)','Condición'],
+        answer: 2
+      },
+      {
+        text: '¿Cuál de estas oraciones es un ejemplo de <strong>voz pasiva</strong>?',
+        options: ['El maestro calificó los exámenes.','Los exámenes fueron calificados por el maestro.','Mañana calificaremos los exámenes.','Él mismo calificó sus exámenes.'],
+        answer: 1
+      },
+      {
+        text: '¿Cuántas sílabas tiene la palabra <strong>"extraordinario"</strong>?',
+        options: ['5','6','7','8'],
+        answer: 1
+      }
+    ]
+  },
+  {
+    id: 'mat',
+    name: 'Matemáticas',
+    color: '#1a3a6b',
+    questions: [
+      // ── GEOMETRÍA ──────────────────────────────────────────────
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> Un paralelogramo tiene una base de 13 cm y una altura de 8 cm. ¿Cuál es su área? (A = b × h)',
+        options: ['42 cm²','104 cm²','52 cm²','84 cm²'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> Calcula el <strong>área de un círculo</strong> cuyo radio es 7 cm. Usa π ≈ 3.14.',
+        options: ['43.96 cm²','153.86 cm²','21.98 cm²','307.72 cm²'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> Una figura está formada por un rectángulo de 10 cm × 6 cm al que se le recortó un triángulo rectángulo con base 4 cm y altura 6 cm en una de sus esquinas. ¿Cuál es el área de la figura resultante?',
+        options: ['60 cm²','48 cm²','52 cm²','56 cm²'],
+        answer: 2
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> En un cuadrilátero, tres de sus ángulos miden 85°, 110° y 95°. ¿Cuánto mide el cuarto ángulo? (La suma de los ángulos interiores de un cuadrilátero es 360°)',
+        options: ['80°','70°','60°','90°'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> Un trapecio tiene bases de 8 cm y 14 cm, y una altura de 5 cm. ¿Cuál es su área? (Fórmula: A = ((B + b) ÷ 2) × h)',
+        options: ['110 cm²','55 cm²','70 cm²','90 cm²'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> Una caja de cartón mide 25 cm de largo, 15 cm de ancho y 10 cm de alto. ¿Cuántos centímetros cúbicos caben en su interior?',
+        options: ['3 750 cm³','2 500 cm³','1 875 cm³','5 000 cm³'],
+        answer: 0
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> Una figura en forma de "L" tiene los siguientes lados: 8 cm, 3 cm, 5 cm, 2 cm, 3 cm y 5 cm. ¿Cuál es su perímetro?',
+        options: ['24 cm','26 cm','28 cm','30 cm'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> En un triángulo, dos de sus ángulos miden 47° y 68°. ¿Cuánto mide el tercer ángulo? (La suma de los ángulos de un triángulo es 180°)',
+        options: ['75°','65°','55°','70°'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> La <strong>circunferencia</strong> (perímetro) de un círculo es 62.8 cm. ¿Cuánto mide su radio? (π ≈ 3.14)',
+        options: ['5 cm','10 cm','20 cm','31.4 cm'],
+        answer: 1
+      },
+      {
+        text: '🔷 <strong>[GEOMETRÍA]</strong> El diámetro de una rueda de bicicleta es 60 cm. ¿Cuánto recorre esa rueda en una sola vuelta completa? (C = π × d, π ≈ 3.14)',
+        options: ['94.2 cm','188.4 cm','376.8 cm','120 cm'],
+        answer: 1
+      },
+      // ── ARITMÉTICA / ÁLGEBRA / ESTADÍSTICA ─────────────────────
+      {
+        text: 'Resuelve respetando jerarquía de operaciones: <span class="formula">4² + 3 × (20 − 8) ÷ 4 − 5</span>',
+        options: ['16','20','11','25'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál es el <strong>mínimo común múltiplo (mcm)</strong> de 12, 18 y 30?',
+        options: ['60','90','180','360'],
+        answer: 1
+      },
+      {
+        text: 'Si <span class="formula">3x − 7 = 2x + 5</span>, ¿cuánto vale <span class="formula">x²</span>?',
+        options: ['12','144','169','196'],
+        answer: 1
+      },
+      {
+        text: 'Una tienda aumentó el precio de una mochila en 20% y luego la puso en liquidación con 25% de descuento. Si el precio original era $400, ¿cuál es el precio final?',
+        options: ['$360','$380','$400','$420'],
+        answer: 0
+      },
+      {
+        text: 'En una clase de 30 alumnos, 2/5 son niñas y el resto niños. ¿Cuántos niños hay y qué porcentaje representan?',
+        options: ['12 niñas, 18 niños — 60%','18 niñas, 12 niños — 40%','15 niñas, 15 niños — 50%','10 niñas, 20 niños — 66.7%'],
+        answer: 0
+      },
+      {
+        text: 'Dados los datos: 5, 8, 8, 9, 11, 14, 14, 14, 20. ¿Cuáles son la <strong>mediana</strong> y la <strong>moda</strong>?',
+        options: ['Mediana 11, Moda 14','Mediana 11, Moda 8','Mediana 9, Moda 14','Mediana 9, Moda 8'],
+        answer: 0
+      },
+      {
+        text: 'Una piscina rectangular mide 12 m de largo, 5 m de ancho y 2 m de profundidad. Si ya contiene 60 000 litros (60 m³), ¿qué fracción del total de la piscina está llena? (1 m³ = 1 000 L)',
+        options: ['1/2','1/3','1/4','2/3'],
+        answer: 0
+      },
+      {
+        text: 'Calcula: <span class="formula">5/6 × 3/10 + 1/4</span>',
+        options: ['1/2','3/4','7/12','1/3'],
+        answer: 0
+      },
+      {
+        text: 'En un mapa la escala es <strong>1 : 500 000</strong>. Si en el mapa dos ciudades están a 4.6 cm, ¿a cuántos kilómetros reales están?',
+        options: ['23 km','46 km','230 km','2 300 km'],
+        answer: 0
+      },
+      {
+        text: 'Lorena ahorra $350 por semana. Quiere comprar una laptop de $8 400. ¿Cuántas semanas necesita y si lleva 8 semanas ahorrando, qué porcentaje del total ya ahorró?',
+        options: ['24 semanas; 33.3%','24 semanas; 25%','20 semanas; 40%','22 semanas; 36%'],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: 'cien',
+    name: 'Ciencias Naturales',
+    color: '#1a5c2e',
+    questions: [
+      {
+        text: '¿Cuál es la capa de la Tierra que tiene mayor grosor?',
+        options: ['Corteza','Manto','Núcleo externo','Núcleo interno'],
+        answer: 1
+      },
+      {
+        text: 'La <strong>fotosíntesis</strong> ocurre en el interior de los cloroplastos. ¿Cuáles son las sustancias que una planta necesita para realizarla?',
+        options: ['Oxígeno y glucosa','Agua, CO₂ y luz solar','Nitrógeno, luz y glucosa','Agua y oxígeno únicamente'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál es el orden correcto de los planetas del sistema solar de más cercano a más lejano del Sol?',
+        options: ['Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano, Neptuno','Mercurio, Tierra, Venus, Marte, Saturno, Júpiter, Urano, Neptuno','Venus, Mercurio, Tierra, Marte, Júpiter, Saturno, Neptuno, Urano','Mercurio, Venus, Marte, Tierra, Júpiter, Saturno, Urano, Neptuno'],
+        answer: 0
+      },
+      {
+        text: 'El sistema nervioso central está formado por:',
+        options: ['El encéfalo, la médula espinal y los nervios periféricos','Solo el cerebro y la médula espinal','El encéfalo y la médula espinal','El cerebro, el cerebelo y los 12 pares craneales'],
+        answer: 2
+      },
+      {
+        text: 'Una <strong>cadena alimentaria</strong> siempre comienza con:',
+        options: ['Un herbívoro','Un descomponedor','Un productor (planta)','Un carnívoro'],
+        answer: 2
+      },
+      {
+        text: '¿Qué tipo de mezcla es el agua con sal después de agitar bien (el sólido desaparece)?',
+        options: ['Mezcla heterogénea','Coloide','Solución homogénea','Suspensión'],
+        answer: 2
+      },
+      {
+        text: 'El <strong>movimiento de traslación</strong> de la Tierra dura aproximadamente 365 días y tiene como consecuencia principal:',
+        options: ['El día y la noche','Las estaciones del año','Los eclipses solares','Las mareas'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál de los siguientes NO es un estado de agregación de la materia?',
+        options: ['Sólido','Líquido','Energético','Gaseoso'],
+        answer: 2
+      },
+      {
+        text: 'El órgano encargado de filtrar la sangre y producir orina en el cuerpo humano es:',
+        options: ['El hígado','El páncreas','El riñón','El bazo'],
+        answer: 2
+      },
+      {
+        text: 'La <strong>biodiversidad</strong> se refiere a:',
+        options: ['Solo el número de plantas de un ecosistema','La variedad de organismos vivos (genes, especies y ecosistemas) en la Tierra','El número de animales en una región específica','La cantidad de agua disponible en los ecosistemas'],
+        answer: 1
+      },
+      {
+        text: '¿Qué sucede durante la <strong>condensación</strong>?',
+        options: ['Un sólido pasa a estado gaseoso directamente','Un líquido pasa a estado gaseoso','Un gas pierde calor y pasa a estado líquido','Un sólido se convierte en líquido'],
+        answer: 2
+      },
+      {
+        text: 'El proceso por el cual una oruga se transforma en mariposa se llama:',
+        options: ['Reproducción asexual','Metamorfosis completa','Regeneración','Muda'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál es la función principal de los glóbulos rojos (eritrocitos)?',
+        options: ['Defender el cuerpo de infecciones','Transportar oxígeno y CO₂ por la sangre','Producir anticuerpos','Regular la temperatura corporal'],
+        answer: 1
+      },
+      {
+        text: 'Un <strong>ecosistema</strong> está formado por:',
+        options: ['Solo los seres vivos de un lugar','Los factores bióticos únicamente','Los factores bióticos (seres vivos) y abióticos (agua, luz, temperatura, suelo)','Solo los factores abióticos del ambiente'],
+        answer: 2
+      },
+      {
+        text: '¿Qué tipo de energía produce un panel solar?',
+        options: ['Energía nuclear','Energía química','Energía eléctrica a partir de energía solar','Energía mecánica'],
+        answer: 2
+      }
+    ]
+  },
+  {
+    id: 'hist',
+    name: 'Historia',
+    color: '#c4922a',
+    questions: [
+      {
+        text: '¿En qué año llegó Hernán Cortés a costas mexicanas y qué civilización encontró principalmente al interior?',
+        options: ['1519; los mayas','1492; los aztecas','1519; los mexicas (aztecas)','1521; los mexicas'],
+        answer: 2
+      },
+      {
+        text: 'El <strong>Virreinato de la Nueva España</strong> duró aproximadamente:',
+        options: ['100 años','200 años','300 años','400 años'],
+        answer: 2
+      },
+      {
+        text: '¿Quién dio el "Grito de Independencia" el 16 de septiembre de 1810 en Dolores, Guanajuato?',
+        options: ['José María Morelos','Agustín de Iturbide','Miguel Hidalgo y Costilla','Ignacio Allende'],
+        answer: 2
+      },
+      {
+        text: 'El <strong>Plan de Iguala</strong> de 1821 proclamó tres garantías: Religión, Independencia y Unión. ¿Quién lo firmó?',
+        options: ['Vicente Guerrero y Agustín de Iturbide','Miguel Hidalgo e Ignacio Allende','Benito Juárez y Porfirio Díaz','Guadalupe Victoria y Santa Anna'],
+        answer: 0
+      },
+      {
+        text: 'La <strong>Reforma</strong> fue un período de profundas transformaciones en México impulsadas por Benito Juárez. ¿Cuál de estas leyes fue parte de las Leyes de Reforma?',
+        options: ['Ley Agraria','Ley de Nacionalización de los Bienes del Clero','Ley del Trabajo','Ley de Amparo'],
+        answer: 1
+      },
+      {
+        text: '¿Qué fue la <strong>Intervención Francesa</strong> en México y quién fue nombrado emperador?',
+        options: ['Una invasión estadounidense; el rey Fernando VII','Una invasión francesa apoyada por conservadores; Maximiliano de Habsburgo fue emperador','Una guerra con España; Porfirio Díaz se hizo cargo','Una invasión inglesa; Santa Anna fue nombrado presidente'],
+        answer: 1
+      },
+      {
+        text: 'El <strong>Porfiriato</strong> se caracterizó por:',
+        options: ['Un período de democracia plena y elecciones libres','Más de 30 años de gobierno de Porfirio Díaz con modernización económica pero desigualdad social','La instauración de la república federal','El reparto equitativo de tierras entre campesinos'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál fue el lema político del <strong>Plan de San Luis</strong> de Francisco I. Madero?',
+        options: ['"Tierra y Libertad"','"Sufragio efectivo, no reelección"','"La tierra es de quien la trabaja"','"Libertad, constitución y reforma"'],
+        answer: 1
+      },
+      {
+        text: 'Emiliano Zapata luchó principalmente por:',
+        options: ['El derecho al voto de las mujeres','La reforma política y la no reelección','La restitución y reparto de tierras a los campesinos','La independencia del sur de México'],
+        answer: 2
+      },
+      {
+        text: '¿En qué año se promulgó la <strong>Constitución Política de los Estados Unidos Mexicanos</strong> que actualmente está vigente?',
+        options: ['1857','1810','1917','1824'],
+        answer: 2
+      },
+      {
+        text: 'El <strong>cardenismo</strong> (presidencia de Lázaro Cárdenas, 1934–1940) se destacó especialmente por:',
+        options: ['La firma del Tratado de Libre Comercio','La expropiación petrolera en 1938 y el reparto agrario masivo','La construcción del Metro de la Ciudad de México','La entrada de México a la Segunda Guerra Mundial'],
+        answer: 1
+      },
+      {
+        text: '¿Quiénes fueron los <strong>Niños Héroes</strong> y dónde ocurrió el hecho histórico que los inmortalizó?',
+        options: ['Jóvenes cadetes que defendieron el Castillo de Chapultepec en 1847 ante la invasión estadounidense','Soldados que resistieron la invasión francesa en Veracruz','Niños que participaron en la Revolución Mexicana junto a Zapata','Cadetes que se opusieron al Porfiriato en la Ciudad de México'],
+        answer: 0
+      },
+      {
+        text: 'La <strong>Batalla de Puebla</strong> del 5 de mayo de 1862 enfrentó al ejército mexicano contra:',
+        options: ['El ejército estadounidense','Las fuerzas conservadoras de Santa Anna','El ejército francés, al que derrotó el general Ignacio Zaragoza','El ejército español durante la Reconquista'],
+        answer: 2
+      },
+      {
+        text: '¿Qué período histórico de México corresponde al siglo XVI en la Nueva España?',
+        options: ['La Colonia temprana (conquista y evangelización)','La Independencia','El Porfiriato','La Reforma'],
+        answer: 0
+      }
+    ]
+  },
+  {
+    id: 'geo',
+    name: 'Geografía',
+    color: '#0a6b7a',
+    questions: [
+      {
+        text: 'Las <strong>coordenadas geográficas</strong> permiten ubicar cualquier punto en la Tierra. ¿Cuál es el nombre del paralelo 0°?',
+        options: ['El Trópico de Cáncer','El meridiano de Greenwich','El Ecuador','El Trópico de Capricornio'],
+        answer: 2
+      },
+      {
+        text: 'México limita al norte con los Estados Unidos de América, al sur con <strong>__</strong> y <strong>__</strong>, y al sureste con <strong>__</strong>.',
+        options: ['Cuba y Belice; Guatemala','Guatemala y Belice; Honduras','Guatemala y Honduras; Belice','Belice y Guatemala; El Salvador'],
+        answer: 1
+      },
+      {
+        text: 'La <strong>Sierra Madre Occidental</strong> corre paralela a la costa del Pacífico mexicano. ¿Cuál de las siguientes sierras corre paralela al Golfo de México?',
+        options: ['Sierra Madre del Sur','Sierra Madre Oriental','Sierra Volcánica Transversal','Sierra de Chiapas'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál es el río más largo de México?',
+        options: ['Río Balsas','Río Grijalva','Río Bravo (o Río Grande)','Río Usumacinta'],
+        answer: 2
+      },
+      {
+        text: 'El <strong>Trópico de Cáncer</strong> atraviesa México aproximadamente por su:',
+        options: ['Extremo norte','Parte media (centro)','Extremo sur','Costa del Pacífico únicamente'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál de los siguientes países tiene la mayor población del mundo según datos recientes?',
+        options: ['China','India','Estados Unidos','Indonesia'],
+        answer: 1
+      },
+      {
+        text: 'La <strong>deforestación</strong> es uno de los principales problemas ambientales. ¿Cuál es su consecuencia directa en el ciclo hidrológico?',
+        options: ['Aumenta la evaporación en bosques tropicales','Provoca sequías porque los árboles regulan la absorción y liberación de agua','Incrementa las lluvias en zonas áridas','No tiene relación con el ciclo del agua'],
+        answer: 1
+      },
+      {
+        text: 'El <strong>Océano Pacífico</strong> es considerado el océano más grande del mundo. ¿Qué porcentaje aproximado de la superficie terrestre cubre?',
+        options: ['25%','33%','46%','20%'],
+        answer: 1
+      },
+      {
+        text: 'Las <strong>regiones naturales de México</strong> incluyen desiertos, bosques templados, selvas y más. ¿En qué estados de México predominan las selvas tropicales?',
+        options: ['Sonora y Chihuahua','Chiapas, Tabasco y Veracruz','Nuevo León y Tamaulipas','Coahuila y Durango'],
+        answer: 1
+      },
+      {
+        text: 'Un <strong>mapa topográfico</strong> se utiliza principalmente para:',
+        options: ['Mostrar las fronteras políticas entre países','Representar el relieve del terreno mediante curvas de nivel','Indicar los climas de una región','Ubicar las ciudades más pobladas de un país'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál es el volcán más alto de México?',
+        options: ['Popocatépetl','Iztaccíhuatl','Pico de Orizaba (Citlaltépetl)','Nevado de Toluca'],
+        answer: 2
+      },
+      {
+        text: 'La <strong>densidad de población</strong> de un país o región se calcula como:',
+        options: ['Número total de habitantes','Número de habitantes ÷ superficie en km²','Tasa de natalidad − tasa de mortalidad','Número de ciudades ÷ superficie total'],
+        answer: 1
+      }
+    ]
+  },
+  {
+    id: 'cive',
+    name: 'Formación Cívica y Ética',
+    color: '#5a1a8b',
+    questions: [
+      {
+        text: 'La <strong>Constitución Política de los Estados Unidos Mexicanos</strong> fue promulgada en 1917. ¿En qué ciudad se redactó y qué presidente la promulgó?',
+        options: ['Ciudad de México; Venustiano Carranza','Querétaro; Venustiano Carranza','Guadalajara; Francisco I. Madero','San Luis Potosí; Álvaro Obregón'],
+        answer: 1
+      },
+      {
+        text: 'Los <strong>derechos humanos</strong> son:',
+        options: ['Derechos que solo tienen los ciudadanos mexicanos','Derechos que el gobierno otorga a quien los merece','Derechos inherentes a todas las personas por el solo hecho de ser humanas, universales e inalienables','Derechos exclusivos de personas mayores de 18 años'],
+        answer: 2
+      },
+      {
+        text: 'El <strong>poder legislativo</strong> en México recae en:',
+        options: ['El Presidente de la República','La Suprema Corte de Justicia de la Nación','El Congreso de la Unión (Senado y Cámara de Diputados)','El INE (Instituto Nacional Electoral)'],
+        answer: 2
+      },
+      {
+        text: '¿Qué es la <strong>democracia</strong>?',
+        options: ['Un sistema donde el poder lo ejerce solo una persona','Un sistema donde el poder lo ejercen los ciudadanos a través del voto y la participación','Un gobierno militar que impone el orden','Un sistema en que el gobierno toma todas las decisiones sin consultar a la población'],
+        answer: 1
+      },
+      {
+        text: 'El <strong>artículo 3°</strong> de la Constitución Mexicana establece que la educación impartida por el Estado será:',
+        options: ['Privada y de pago','Gratuita, laica, obligatoria y de calidad','Religiosa y gratuita','Solo obligatoria hasta la primaria'],
+        answer: 1
+      },
+      {
+        text: '¿Cuál de los siguientes es un <strong>derecho</strong> reconocido en la Constitución Mexicana para los niños?',
+        options: ['Solo el derecho a la educación','Solo el derecho a la alimentación','Los derechos a la educación, salud, alimentación, identidad y vivir en familia, entre otros','Solo el derecho a la salud'],
+        answer: 2
+      },
+      {
+        text: 'La <strong>tolerancia</strong> en una sociedad democrática implica:',
+        options: ['Aceptar que solo una cultura o idea es válida','Respetar las diferencias de pensamiento, creencias y formas de vida de otras personas','Ignorar las injusticias para no generar conflictos','Obedecer sin cuestionar las decisiones del gobierno'],
+        answer: 1
+      },
+      {
+        text: 'El <strong>INE</strong> (Instituto Nacional Electoral) tiene como función principal:',
+        options: ['Administrar el sistema educativo nacional','Organizar y vigilar las elecciones federales para garantizar su legalidad','Regular los medios de comunicación en México','Controlar los precios de productos básicos'],
+        answer: 1
+      },
+      {
+        text: 'Cuando una persona actúa con <strong>responsabilidad</strong>, significa que:',
+        options: ['Evita tomar decisiones para no equivocarse','Reconoce las consecuencias de sus actos y las asume con honestidad','Hace siempre lo que los demás le indican sin reflexionar','Delega sus obligaciones a otras personas'],
+        answer: 1
+      }
+    ]
+  }
+];
+
+// ─────────────────────────────────────────────
+//  RENDER QUESTIONS
+// ─────────────────────────────────────────────
+let totalAnswered = 0;
+const TOTAL = 85;
+const userAnswers = {}; // key: "subjectId-qIndex", value: optionIndex
+
+function renderAll() {
+  let globalQ = 0;
+  SUBJECTS.forEach(subj => {
+    const container = document.getElementById(subj.id + '-questions');
+    subj.questions.forEach((q, qi) => {
+      globalQ++;
+      const qKey = subj.id + '-' + qi;
+      const div = document.createElement('div');
+      div.className = 'question';
+      div.id = 'q-' + qKey;
+
+      div.innerHTML = `
+        <div class="q-number">Pregunta ${globalQ} de ${TOTAL}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="options" id="opts-${qKey}">
+          ${q.options.map((opt, oi) => `
+            <label class="option" id="opt-${qKey}-${oi}" onclick="selectOpt('${qKey}',${oi})">
+              <input type="radio" name="${qKey}" value="${oi}">
+              <div class="dot">${String.fromCharCode(65+oi)}</div>
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  });
+}
+
+function selectOpt(qKey, optIdx) {
+  const wasAnswered = userAnswers[qKey] !== undefined;
+  
+  // deselect all in this question
+  const opts = document.querySelectorAll(`[id^="opt-${qKey}-"]`);
+  opts.forEach(o => o.classList.remove('selected'));
+
+  // select chosen
+  document.getElementById(`opt-${qKey}-${optIdx}`).classList.add('selected');
+  
+  const prev = userAnswers[qKey];
+  userAnswers[qKey] = optIdx;
+
+  // update answered count
+  if (!wasAnswered) {
+    totalAnswered++;
+    document.getElementById('q-' + qKey).classList.add('answered');
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round(totalAnswered / TOTAL * 100);
+  document.getElementById('prog-text').textContent = `${totalAnswered} / ${TOTAL} respondidas`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('bar-fill').style.width = pct + '%';
+}
+
+// ─────────────────────────────────────────────
+//  GRADING
+// ─────────────────────────────────────────────
+function gradeExam() {
+  document.getElementById('submit-btn').disabled = true;
+
+  let totalCorrect = 0;
+  const subjScores = {};
+
+  SUBJECTS.forEach(subj => {
+    let sc = 0;
+    subj.questions.forEach((q, qi) => {
+      const qKey = subj.id + '-' + qi;
+      const chosen = userAnswers[qKey];
+      const correct = q.answer;
+
+      // Color options
+      q.options.forEach((_, oi) => {
+        const el = document.getElementById(`opt-${qKey}-${oi}`);
+        if (oi === correct) {
+          el.classList.add('correct-opt');
+          el.querySelector('.dot').textContent = '✓';
+        } else if (chosen === oi && oi !== correct) {
+          el.classList.add('wrong-opt');
+          el.querySelector('.dot').textContent = '✗';
+        }
+        // disable further clicks
+        el.style.pointerEvents = 'none';
+      });
+
+      const qDiv = document.getElementById('q-' + qKey);
+      const isCorrect = (chosen === correct);
+
+      if (isCorrect) {
+        sc++; totalCorrect++;
+        qDiv.classList.remove('answered');
+        qDiv.classList.add('correct-ans');
+      } else {
+        qDiv.classList.remove('answered');
+        qDiv.classList.add('wrong-ans');
+      }
+
+      // Inject result badge at top of question
+      const badge = document.createElement('div');
+      badge.className = 'q-result-badge ' + (isCorrect ? 'badge-ok' : 'badge-err');
+      badge.innerHTML = isCorrect ? '✔ Correcto' : '✘ Incorrecto';
+      qDiv.insertBefore(badge, qDiv.firstChild);
+    });
+    subjScores[subj.id] = { name: subj.name, score: sc, total: subj.questions.length, color: subj.color };
+  });
+
+  showResults(totalCorrect, subjScores);
+}
+
+function showResults(total, subjScores) {
+  const pct = Math.round(total / TOTAL * 100);
+  document.getElementById('big-score').textContent = total;
+  document.getElementById('pct-score').textContent = pct;
+
+  let msg, sub, cls;
+  if (pct >= 90) { msg = '¡Excelente! Estás más que listo(a) 🏆'; sub = 'Dominas todos los temas de 5.° grado. ¡Pasarás a 6.° sin problema!'; cls = 'pass'; }
+  else if (pct >= 75) { msg = '¡Muy bien! Solo necesitas repasar algunos temas 👍'; sub = 'Tienes una base sólida. Refuerza las materias con menor puntaje.'; cls = 'pass'; }
+  else if (pct >= 60) { msg = 'Regular — Hay temas importantes por reforzar ⚠️'; sub = 'Identifica las materias en rojo y dedica más tiempo a estudiarlas.'; cls = 'mid'; }
+  else { msg = 'Necesitas estudiar más antes del examen final ❗'; sub = 'No te desanimes. Con dedicación y repaso constante lo lograrás.'; cls = 'fail'; }
+
+  document.getElementById('big-score').className = 'big-score ' + cls;
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-msg').className = 'score-msg ' + cls;
+  document.getElementById('score-sub').textContent = sub;
+
+  const bySubj = document.getElementById('by-subject');
+  bySubj.innerHTML = '';
+  Object.values(subjScores).forEach(s => {
+    const spct = Math.round(s.score / s.total * 100);
+    const scls = spct >= 75 ? 'pass' : spct >= 60 ? 'mid' : 'fail';
+    bySubj.innerHTML += `
+      <div class="subj-score">
+        <div class="ss-name" style="color:${s.color}">${s.name}</div>
+        <div>
+          <span class="ss-num ${scls}">${s.score}</span>
+          <span class="ss-total"> / ${s.total} pts (${spct}%)</span>
+        </div>
+        <div class="mini-bar">
+          <div class="mini-fill" style="width:${spct}%;background:${s.color}"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  const resultsEl = document.getElementById('results');
+  resultsEl.style.display = 'block';
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+renderAll();
+updateProgress();
+</script>
+</body>
+</html>
